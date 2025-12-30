@@ -1,0 +1,186 @@
+{
+	"id": "04fa41d6-675c-414c-9d74-7a2699af8f0d",
+	"name": "Task Manager REST API",
+	"timestamp": "2025-12-28T12:01:26.980Z",
+	"collection_id": "40288245-fb643524-c6ae-4adc-8de0-e870d369f86f",
+	"folder_id": 0,
+	"environment_id": "40288245-b7ddd39e-7287-4778-93f7-ffc8fac67007",
+	"totalPass": 7,
+	"delay": 0,
+	"persist": true,
+	"status": "error",
+	"startedAt": "2025-12-28T12:01:25.246Z",
+	"totalFail": 3,
+	"results": [
+		{
+			"id": "d126a9e6-d7ad-469b-9c2c-1fb8f47c076b",
+			"name": "GET Root - API Info",
+			"url": "http://localhost:8000/",
+			"time": 50,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response has correct structure": true,
+				"API version is 1.0.0": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has correct structure": {
+					"pass": 1,
+					"fail": 0
+				},
+				"API version is 1.0.0": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				50
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response has correct structure": true,
+					"API version is 1.0.0": true
+				}
+			]
+		},
+		{
+			"id": "04847b8d-d3a0-47f5-9950-fc4d06db9783",
+			"name": "POST Root - Redirect Info",
+			"url": "http://localhost:8000/",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response indicates error with redirect message": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response indicates error with redirect message": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response indicates error with redirect message": true
+				}
+			]
+		},
+		{
+			"id": "4e52532a-dec3-4634-b31a-bc721bbf6b1e",
+			"name": "GET Health Check",
+			"url": "http://localhost:8000/health",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Service is healthy": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Service is healthy": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Service is healthy": true
+				}
+			]
+		},
+		{
+			"id": "7ecf8d42-768c-495b-a3ec-edd3e70ade64",
+			"name": "GET All Tasks",
+			"url": "http://localhost:8000/tasks",
+			"time": 14,
+			"responseCode": {
+				"code": 500,
+				"name": "Internal Server Error"
+			},
+			"tests": {
+				"Status code is 200": false,
+				"Response is an array": false,
+				"Tasks have correct structure": false
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response is an array": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Tasks have correct structure": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				14
+			],
+			"allTests": [
+				{
+					"Status code is 200": false,
+					"Response is an array": false,
+					"Tasks have correct structure": false
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 78,
+	"collection": {
+		"requests": [
+			{
+				"id": "d126a9e6-d7ad-469b-9c2c-1fb8f47c076b",
+				"method": "GET"
+			},
+			{
+				"id": "04847b8d-d3a0-47f5-9950-fc4d06db9783",
+				"method": "POST"
+			},
+			{
+				"id": "4e52532a-dec3-4634-b31a-bc721bbf6b1e",
+				"method": "GET"
+			},
+			{
+				"id": "7ecf8d42-768c-495b-a3ec-edd3e70ade64",
+				"method": "GET"
+			},
+			{
+				"id": "c37d3f40-fc88-4f02-a1b7-fb874eab6ebc",
+				"method": "POST"
+			}
+		]
+	}
+}

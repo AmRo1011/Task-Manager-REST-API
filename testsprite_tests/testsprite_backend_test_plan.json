@@ -1,0 +1,27 @@
+[
+  {
+    "id": "TC001",
+    "title": "test_get_root_endpoint_returns_api_information",
+    "description": "Verify that a GET request to the root endpoint returns API metadata and usage information with a 200 OK status."
+  },
+  {
+    "id": "TC002",
+    "title": "test_post_root_endpoint_redirects_to_tasks_info",
+    "description": "Verify that a POST request to the root endpoint returns a guidance message to use the correct /tasks endpoint with a 200 OK status."
+  },
+  {
+    "id": "TC003",
+    "title": "test_get_health_endpoint_returns_service_status",
+    "description": "Verify that a GET request to the /health endpoint returns the current service status and service name with a 200 OK status and correct JSON schema."
+  },
+  {
+    "id": "TC004",
+    "title": "test_get_tasks_endpoint_returns_all_tasks",
+    "description": "Verify that a GET request to the /tasks endpoint returns a list of all stored tasks with a 200 OK status, initially an empty list."
+  },
+  {
+    "id": "TC005",
+    "title": "test_post_tasks_endpoint_creates_new_task_with_valid_input",
+    "description": "Verify that a POST request to the /tasks endpoint with valid title and optional completed status creates a new task, returning 201 Created with task details including a unique id."
+  }
+]

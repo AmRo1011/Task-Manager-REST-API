@@ -1,0 +1,251 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "Task Manager API",
+                 "description":  "A simple REST API for managing tasks",
+                 "version":  "1.0.0"
+             },
+    "paths":  {
+                  "/":  {
+                            "get":  {
+                                        "summary":  "Root",
+                                        "description":  "Root endpoint - API information.",
+                                        "operationId":  "root__get",
+                                        "responses":  {
+                                                          "200":  {
+                                                                      "description":  "Successful Response",
+                                                                      "content":  {
+                                                                                      "application/json":  {
+                                                                                                               "schema":  {
+
+                                                                                                                          }
+                                                                                                           }
+                                                                                  }
+                                                                  }
+                                                      }
+                                    },
+                            "post":  {
+                                         "summary":  "Root Post",
+                                         "description":  "Root POST endpoint - redirects to /tasks info.",
+                                         "operationId":  "root_post__post",
+                                         "responses":  {
+                                                           "200":  {
+                                                                       "description":  "Successful Response",
+                                                                       "content":  {
+                                                                                       "application/json":  {
+                                                                                                                "schema":  {
+
+                                                                                                                           }
+                                                                                                            }
+                                                                                   }
+                                                                   }
+                                                       }
+                                     }
+                        },
+                  "/health":  {
+                                  "get":  {
+                                              "summary":  "Health Check",
+                                              "description":  "Health check endpoint returning service status.",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/HealthResponse"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/tasks":  {
+                                 "get":  {
+                                             "summary":  "List Tasks",
+                                             "description":  "List all tasks.",
+                                             "operationId":  "list_tasks_tasks_get",
+                                             "responses":  {
+                                                               "200":  {
+                                                                           "description":  "Successful Response",
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "items":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/TaskResponse"
+                                                                                                                                             },
+                                                                                                                                   "type":  "array",
+                                                                                                                                   "title":  "Response List Tasks Tasks Get"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       }
+                                                                       }
+                                                           }
+                                         },
+                                 "post":  {
+                                              "summary":  "Create Task",
+                                              "description":  "Create a new task.",
+                                              "operationId":  "create_task_tasks_post",
+                                              "requestBody":  {
+                                                                  "content":  {
+                                                                                  "application/json":  {
+                                                                                                           "schema":  {
+                                                                                                                          "$ref":  "#/components/schemas/TaskCreate"
+                                                                                                                      }
+                                                                                                       }
+                                                                              },
+                                                                  "required":  true
+                                                              },
+                                              "responses":  {
+                                                                "201":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/TaskResponse"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        },
+                                                                "422":  {
+                                                                            "description":  "Validation Error",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                             }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "HealthResponse":  {
+                                                              "properties":  {
+                                                                                 "status":  {
+                                                                                                "type":  "string",
+                                                                                                "title":  "Status"
+                                                                                            },
+                                                                                 "service":  {
+                                                                                                 "type":  "string",
+                                                                                                 "title":  "Service"
+                                                                                             }
+                                                                             },
+                                                              "type":  "object",
+                                                              "required":  [
+                                                                               "status",
+                                                                               "service"
+                                                                           ],
+                                                              "title":  "HealthResponse",
+                                                              "description":  "Schema for health check response."
+                                                          },
+                                       "TaskCreate":  {
+                                                          "properties":  {
+                                                                             "title":  {
+                                                                                           "type":  "string",
+                                                                                           "title":  "Title"
+                                                                                       },
+                                                                             "completed":  {
+                                                                                               "anyOf":  [
+                                                                                                             {
+                                                                                                                 "type":  "boolean"
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "type":  "null"
+                                                                                                             }
+                                                                                                         ],
+                                                                                               "title":  "Completed",
+                                                                                               "default":  false
+                                                                                           }
+                                                                         },
+                                                          "type":  "object",
+                                                          "required":  [
+                                                                           "title"
+                                                                       ],
+                                                          "title":  "TaskCreate",
+                                                          "description":  "Schema for creating a new task."
+                                                      },
+                                       "TaskResponse":  {
+                                                            "properties":  {
+                                                                               "title":  {
+                                                                                             "type":  "string",
+                                                                                             "title":  "Title"
+                                                                                         },
+                                                                               "completed":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "boolean"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Completed",
+                                                                                                 "default":  false
+                                                                                             },
+                                                                               "id":  {
+                                                                                          "type":  "integer",
+                                                                                          "title":  "Id"
+                                                                                      }
+                                                                           },
+                                                            "type":  "object",
+                                                            "required":  [
+                                                                             "title",
+                                                                             "id"
+                                                                         ],
+                                                            "title":  "TaskResponse",
+                                                            "description":  "Schema for task response with id."
+                                                        },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   }
+                   }
+}

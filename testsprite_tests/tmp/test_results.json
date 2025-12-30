@@ -1,0 +1,72 @@
+[
+  {
+    "projectId": "a4e356c9-7de5-41e4-b3a2-297f86f9c3d7",
+    "testId": "98c883c4-ea4c-4739-a9d2-2f1de60a141a",
+    "userId": "c4685478-f081-70d6-6aa0-42bfeb44c86b",
+    "title": "TC001-test_get_root_endpoint_returns_api_information",
+    "description": "Verify that a GET request to the root endpoint returns API metadata and usage information with a 200 OK status.",
+    "code": "import requests\n\nBASE_URL = \"http://localhost:8000\"\n\ndef test_get_root_endpoint_returns_api_information():\n    url = f\"{BASE_URL}/\"\n    headers = {\n        \"Accept\": \"application/json\"\n    }\n    try:\n        response = requests.get(url, headers=headers, timeout=30)\n        response.raise_for_status()\n    except requests.RequestException as e:\n        assert False, f\"Request to GET / failed: {e}\"\n\n    assert response.status_code == 200, f\"Expected status code 200, got {response.status_code}\"\n    try:\n        data = response.json()\n    except ValueError:\n        assert False, \"Response content is not valid JSON\"\n\n    # Validate keys expected in the API metadata and usage information based on PRD\n    expected_meta_keys = {\"project\", \"date\", \"prepared_by\"}\n    assert \"meta\" in data and isinstance(data[\"meta\"], dict), \"'meta' key missing or not a dict in response JSON\"\n    assert expected_meta_keys.issubset(data[\"meta\"].keys()), f\"'meta' dictionary keys missing expected keys {expected_meta_keys}\"\n\n    # Additional metadata checks (optional)\n    assert \"product_overview\" in data, \"'product_overview' key missing in response JSON\"\n    assert \"core_goals\" in data and isinstance(data[\"core_goals\"], list), \"'core_goals' key missing or not a list\"\n    assert \"key_features\" in data and isinstance(data[\"key_features\"], list), \"'key_features' key missing or not a list\"",
+    "testStatus": "PASSED",
+    "testError": "",
+    "testType": "BACKEND",
+    "createFrom": "mcp",
+    "created": "2025-12-30T17:03:12.834Z",
+    "modified": "2025-12-30T17:03:21.242Z"
+  },
+  {
+    "projectId": "a4e356c9-7de5-41e4-b3a2-297f86f9c3d7",
+    "testId": "66f2e4c7-499d-4e3d-9169-f8385002a358",
+    "userId": "c4685478-f081-70d6-6aa0-42bfeb44c86b",
+    "title": "TC002-test_post_root_endpoint_redirects_to_tasks_info",
+    "description": "Verify that a POST request to the root endpoint returns a guidance message to use the correct /tasks endpoint with a 200 OK status.",
+    "code": "import requests\n\nBASE_URL = \"http://localhost:8000\"\nTIMEOUT = 30\n\ndef test_post_root_endpoint_redirects_to_tasks_info():\n    url = f\"{BASE_URL}/\"\n    headers = {\n        \"Content-Type\": \"application/json\"\n    }\n    try:\n        response = requests.post(url, headers=headers, timeout=TIMEOUT)\n    except requests.RequestException as e:\n        assert False, f\"Request failed: {e}\"\n\n    assert response.status_code == 200, f\"Expected status code 200, got {response.status_code}\"\n\n    try:\n        json_data = response.json()\n    except ValueError:\n        assert False, \"Response is not a valid JSON\"\n\n    # The response should contain a guidance message to use /tasks endpoint.\n    # Check if the message or the information is present somewhere in the JSON.\n    guidance_keywords = [\"/tasks\", \"use\", \"endpoint\", \"guidance\", \"redirect\"]\n    response_text = str(json_data).lower()\n    assert any(keyword in response_text for keyword in guidance_keywords), \\\n        f\"Response JSON does not contain expected guidance message: {json_data}\"\n\ntest_post_root_endpoint_redirects_to_tasks_info()",
+    "testStatus": "PASSED",
+    "testError": "",
+    "testType": "BACKEND",
+    "createFrom": "mcp",
+    "created": "2025-12-30T17:03:12.839Z",
+    "modified": "2025-12-30T17:03:22.055Z"
+  },
+  {
+    "projectId": "a4e356c9-7de5-41e4-b3a2-297f86f9c3d7",
+    "testId": "bbe49352-3b54-4ae8-822b-1bbd6d2c41a4",
+    "userId": "c4685478-f081-70d6-6aa0-42bfeb44c86b",
+    "title": "TC003-test_get_health_endpoint_returns_service_status",
+    "description": "Verify that a GET request to the /health endpoint returns the current service status and service name with a 200 OK status and correct JSON schema.",
+    "code": "import requests\n\nBASE_URL = \"http://localhost:8000\"\nTIMEOUT = 30\n\ndef test_get_health_endpoint_returns_service_status():\n    url = f\"{BASE_URL}/health\"\n    headers = {\n        \"Accept\": \"application/json\"\n    }\n    try:\n        response = requests.get(url, headers=headers, timeout=TIMEOUT)\n    except requests.RequestException as e:\n        assert False, f\"Request to {url} failed with exception: {e}\"\n\n    assert response.status_code == 200, f\"Expected status code 200, got {response.status_code}\"\n\n    try:\n        json_data = response.json()\n    except ValueError:\n        assert False, \"Response is not valid JSON\"\n\n    # Check required fields 'status' and 'service'\n    assert isinstance(json_data, dict), \"Response JSON is not a dictionary\"\n    assert \"status\" in json_data, \"'status' field is missing in response\"\n    assert \"service\" in json_data, \"'service' field is missing in response\"\n\n    # Validate that both fields are strings\n    assert isinstance(json_data[\"status\"], str), \"'status' field is not a string\"\n    assert isinstance(json_data[\"service\"], str), \"'service' field is not a string\"\n\n    # Validate 'status' indicates healthy state (as per validation criteria)\n    assert json_data[\"status\"].lower() == \"healthy\", f\"Expected status to be 'healthy', got '{json_data['status']}'\"\n\n    # Validate 'service' is a non-empty string\n    assert json_data[\"service\"].strip(), \"'service' field is empty\"\n\n# Call the test\n\ntest_get_health_endpoint_returns_service_status()\n",
+    "testStatus": "PASSED",
+    "testError": "",
+    "testType": "BACKEND",
+    "createFrom": "mcp",
+    "created": "2025-12-30T17:03:12.844Z",
+    "modified": "2025-12-30T17:03:34.091Z"
+  },
+  {
+    "projectId": "a4e356c9-7de5-41e4-b3a2-297f86f9c3d7",
+    "testId": "00c7fa94-79d9-4f28-82fa-4f48338c022d",
+    "userId": "c4685478-f081-70d6-6aa0-42bfeb44c86b",
+    "title": "TC004-test_get_tasks_endpoint_returns_all_tasks",
+    "description": "Verify that a GET request to the /tasks endpoint returns a list of all stored tasks with a 200 OK status, initially an empty list.",
+    "code": "import requests\n\nBASE_URL = \"http://localhost:8000\"\nTIMEOUT = 30\n\ndef test_get_tasks_endpoint_returns_all_tasks():\n    url = f\"{BASE_URL}/tasks\"\n    try:\n        response = requests.get(url, timeout=TIMEOUT)\n        response.raise_for_status()\n    except requests.RequestException as e:\n        assert False, f\"Request to {url} failed: {e}\"\n    assert response.status_code == 200, f\"Expected status code 200 but got {response.status_code}\"\n    try:\n        tasks = response.json()\n    except ValueError:\n        assert False, \"Response is not valid JSON\"\n    assert isinstance(tasks, list), \"Response is not a list\"\n\n\ntest_get_tasks_endpoint_returns_all_tasks()",
+    "testStatus": "PASSED",
+    "testError": "",
+    "testType": "BACKEND",
+    "createFrom": "mcp",
+    "created": "2025-12-30T17:03:12.849Z",
+    "modified": "2025-12-30T17:03:30.551Z"
+  },
+  {
+    "projectId": "a4e356c9-7de5-41e4-b3a2-297f86f9c3d7",
+    "testId": "c8aff100-71b2-4189-8775-cacbd7fa8adc",
+    "userId": "c4685478-f081-70d6-6aa0-42bfeb44c86b",
+    "title": "TC005-test_post_tasks_endpoint_creates_new_task_with_valid_input",
+    "description": "Verify that a POST request to the /tasks endpoint with valid title and optional completed status creates a new task, returning 201 Created with task details including a unique id.",
+    "code": "import requests\n\nBASE_URL = \"http://localhost:8000\"\nTIMEOUT = 30\nHEADERS = {\"Content-Type\": \"application/json\"}\n\ndef test_post_tasks_endpoint_creates_new_task_with_valid_input():\n    payload = {\n        \"title\": \"Complete unit testing\",\n        \"completed\": True\n    }\n    task_id = None\n    try:\n        response = requests.post(\n            f\"{BASE_URL}/tasks\", json=payload, headers=HEADERS, timeout=TIMEOUT\n        )\n        assert response.status_code == 201, f\"Expected status code 201, got {response.status_code}\"\n        data = response.json()\n        assert \"id\" in data and isinstance(data[\"id\"], int), \"Response missing valid 'id'\"\n        assert data[\"title\"] == payload[\"title\"], f\"Title in response '{data['title']}' does not match\"\n        # completed can be true/false/null, if provided in request it should match\n        assert \"completed\" in data, \"'completed' not in response\"\n        assert data[\"completed\"] == payload[\"completed\"], f\"Completed value mismatch: expected {payload['completed']}, got {data['completed']}\"\n        task_id = data[\"id\"]\n    finally:\n        # Cleanup: delete the created task if delete endpoint exists or to keep test idempotent\n        if task_id is not None:\n            try:\n                requests.delete(f\"{BASE_URL}/tasks/{task_id}\", timeout=TIMEOUT)\n            except Exception:\n                pass\n\ntest_post_tasks_endpoint_creates_new_task_with_valid_input()",
+    "testStatus": "PASSED",
+    "testError": "",
+    "testType": "BACKEND",
+    "createFrom": "mcp",
+    "created": "2025-12-30T17:03:12.855Z",
+    "modified": "2025-12-30T17:03:24.649Z"
+  }
+]
